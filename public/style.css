@@ -1,0 +1,14 @@
+:root{--accent:#0b7cff;--bg:#f6f8fb;--card:#ffffff}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:#111}
+.site-header{background:linear-gradient(90deg,var(--accent),#0066cc);color:#fff;padding:28px 20px}
+.site-header h1{margin:0;font-size:1.6rem}
+.container{max-width:900px;margin:24px auto;padding:16px}
+.card{background:var(--card);border-radius:10px;padding:16px;box-shadow:0 6px 20px rgba(12,20,48,0.08);margin-bottom:12px}
+#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.course{padding:12px;border-radius:8px;background:#fff;border:1px solid #eef2f7}
+.course h3{margin:0 0 8px 0}
+form label{display:block;margin-bottom:10px}
+input,select,button{width:100%;padding:10px;border-radius:8px;border:1px solid #dfe7f2}
+button{background:var(--accent);color:#fff;border:0;cursor:pointer}
+@media(min-width:900px){.site-header h1{font-size:2rem}}

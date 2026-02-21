@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Applications</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .admin-header { display: flex; gap: 16px; margin-bottom: 20px; align-items: center; }
+    .admin-header input { flex: 1; }
+    .filter-buttons { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 12px; border: 1px solid #ddd; background: #fff; cursor: pointer; border-radius: 6px; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .app-card { position: relative; }
+    .app-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .app-actions button { flex: 1; min-width: 120px; padding: 8px; }
+    .btn-approve { background: #28a745; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .btn-reject { background: #dc3545; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .btn-resend { background: #17a2b8; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-approved { background: #d4edda; color: #155724; }
+    .status-rejected { background: #f8d7da; color: #721c24; }
+    .status-application_paid { background: #cfe2ff; color: #084298; }
+    .status-paid { background: #d1e7dd; color: #0f5132; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Admin - Course Applications</h1>
+  </header>
+  <main class="container">
+    <div class="card">
+      <div class="admin-header">
+        <label>Admin token <input id="adminToken" placeholder="x-admin-token" /></label>
+        <button id="loadBtn">Load Applications</button>
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="approved">Approved</button>
+        <button class="filter-btn" data-filter="rejected">Rejected</button>
+        <button class="filter-btn" data-filter="application_paid">Payment Pending</button>
+        <button class="filter-btn" data-filter="paid">Fully Paid</button>
+      </div>
+    </div>
+    <div id="apps"></div>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>
